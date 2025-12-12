@@ -14,23 +14,15 @@ int mod100(int x) {
 }
 
 int main() {
-    // Create a text string, which is used to output the text file
-    string myText;
-
-    // Read from the text file
-    ifstream MyReadFile("../input");
-
+    string line;
+    ifstream InputFile("../input");
     vector<string> lines;
-
-    // Use a while loop together with the getline() function to read the file line by line
-    while (getline (MyReadFile, myText)) {
-    // Output the text from the file
-        lines.push_back(myText);
+    while (getline(InputFile, line)) {
+        lines.push_back(line);
     }
+    InputFile.close(); 
 
-    // Close the file
-    MyReadFile.close(); 
-
+    // Count how often we pass zero
     int zeroCounter = 0;
     int dial = 50;
     int dialBefore = dial;

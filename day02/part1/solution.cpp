@@ -11,19 +11,16 @@ struct Range {
 };
 
 vector<Range> readRanges() {
-    // Create a text string, which is used to output the text file
-    string myText;
-
-    // Read from the text file
-    ifstream MyReadFile("../input");
-
-    getline (MyReadFile, myText);
+    // Parse input file
+    string line;
+    ifstream InputFile("../input");
+    getline (InputFile, line);
 
     vector<Range> ranges;
     string currentNumber;
     Range currentRange;
 
-    for (char c : myText) {
+    for (char c : line) {
         if (c == '-') {
             cout << currentNumber << "\n";
             currentRange.a = stol(currentNumber);
