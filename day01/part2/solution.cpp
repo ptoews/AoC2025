@@ -28,20 +28,26 @@ int main() {
     int dialBefore = dial;
 
     for (string line: lines) {
+        // Parse direction and magnitude
         bool left = line[0] == 'L';
         string numberString = line.substr(1, line.length() - 1);
         int number = stoi(numberString);
+
+        // Add the amount of times we pass zero because the offset
+        // is a multiple of 100
         zeroCounter += number / 100;
-        cout << "Adding " << number / 100 << "\n";
+
+        // Remove the "hundreds" out of the number
         number = mod100(number);
         if (left) {
             number *= -1;
         }
-        cout << line << ": " << number << "\n";
+
+        // Apply the remaining offset
         dial += number;
+        // Check for another zero pass
         if ((dial <= 0 && dialBefore > 0) || dial > 99) {
             zeroCounter++;
-            cout << "Adding 1 for out of range" << "\n";
         }
         dial = mod100(dial);
         cout << "Dial: " << dial << "\n";

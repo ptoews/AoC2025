@@ -19,7 +19,8 @@ int main() {
         int max_val = -1;
         int max_idx;
         for (char c: line) {
-            int digit = c - '0';  // Use the fact that chars are just bytes; C++ automatically converts this result to int
+            // Use the fact that chars are just bytes; C++ automatically converts this result to int
+            int digit = c - '0';  
             // Find largest digit excluding the last digit (because we need two)
             if (digit > max_val && ci < line.length() - 1) {
                 max_val = digit;
@@ -27,6 +28,7 @@ int main() {
             }
             ci++;
         }
+        // Now do the same again, but starting behind the maximum we found
         int max_second_val = -1;
         for (int ci = max_idx + 1; ci < line.length(); ci++) {
             int digit = line[ci] - '0';

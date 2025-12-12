@@ -8,6 +8,9 @@ using namespace std;
 
 template<typename T> using Grid = vector<vector<T>>;
 
+/**
+ * Adds padding of width 1 and the given value around the grid.
+ */
 template <typename T> void addPadding(Grid<T>& grid, T value) {
     int width = grid.at(0).size();
     for (vector<T>& row: grid) {
@@ -32,6 +35,7 @@ int countSuccessivelyAccessibleRolls(Grid<bool> grid) {
     int nRemoved = 0;
     do {
         nRemoved = 0;
+        // Iterate over all grid cells
         for (int i = 1; i < grid.size() - 1; i++) {
             for (int j = 1; j < grid.at(0).size() - 1; j++) {
                 if (!grid.at(i).at(j)) {
@@ -39,6 +43,7 @@ int countSuccessivelyAccessibleRolls(Grid<bool> grid) {
                     continue;
                 }
                 int nFree = 0;
+                // Iterate over all neighboring cells
                 for (int di = -1; di <= 1; di++) {
                     for (int dj = -1; dj <= 1; dj++) {
                         if (!grid.at(i + di).at(j + dj)) {
@@ -48,6 +53,7 @@ int countSuccessivelyAccessibleRolls(Grid<bool> grid) {
                 }
                 if (nFree > 4) {
                     nAccessible++;
+                    // Remove roll from this cell
                     grid.at(i).at(j) = false;
                     nRemoved++;
                 }

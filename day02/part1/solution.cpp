@@ -51,12 +51,12 @@ int main() {
     for (auto range: ranges) {
         for (long int id = range.a; id <= range.b; id++) {
             string sid = to_string(id);
+            // String must have even length to contain twice the same number
             if (sid.length() % 2 == 0) {
-                // cout << "sid: " << sid;
+                // Take first half
                 string p1 = sid.substr(0, sid.length() / 2);
-                // cout << " | " << "p1: " << p1;
+                // and second half
                 string p2 = sid.substr(sid.length() / 2, sid.length() / 2);
-                // cout << " | " << "p2: " << p2 << "\n"; 
                 if (p1 == p2) {
                     cout << "INVALID: " << sid << "\n";
                     invalidCount++;

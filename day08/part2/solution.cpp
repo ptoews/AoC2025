@@ -9,6 +9,10 @@
 
 using namespace std;
 
+/**
+ * Point in 3D space.
+ * Operators are defined such that this struct can be used in an std::set.
+ */
 struct Point {
     int x, y, z;
 

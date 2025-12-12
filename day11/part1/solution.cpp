@@ -12,6 +12,9 @@ struct Node {
     vector<string> out;
 };
 
+/**
+ * Count all paths from node to "out" recursively.
+ */
 int countPaths(Node node, map<string, Node> nodes) {
     int nPaths = 0;
     if (node.name == "out") {
@@ -30,6 +33,10 @@ int main() {
     map<string, Node> nodes;
     while(getline(InputFile, line)) {
         string temp;
+        // We use the string name of the node and not a reference here
+        // (and everywhere else), because references might become invalid 
+        // since the nodes are stored in a std::map that might reallocate 
+        // space for its elements
         string sourceNodeName;
         for (char c: line) {
             if (c == ':') {

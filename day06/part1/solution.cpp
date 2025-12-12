@@ -37,6 +37,7 @@ int main() {
 
     long int totalSum = 0;
     for (int j = 0; j < maxCol; j++) {
+        // Retrieve operator to use
         string op = content[content.size() - 1][j];
         long int accumulator;
         if (op == "+") {

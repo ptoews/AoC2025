@@ -15,7 +15,8 @@ MaxResult findMaxDigit(string s) {
     int max_val = -1;
     int max_idx;
     for (char c: s) {
-        int digit = c - '0';  // Use the fact that chars are just bytes; C++ automatically converts this result to int
+        // Use the fact that chars are just bytes; C++ automatically converts this result to int
+        int digit = c - '0';  
         if (digit > max_val) {
             max_val = digit;
             max_idx = ci;
@@ -42,6 +43,9 @@ int main() {
         int startIdx = 0;
         string joltageDigits;
         for (int i = 0; i < 12; i++) {
+            // For each battery we search the maximum in a substring that ends
+            // at the latest possible battery where we still have enough batteries
+            // following to choose 12 batteries in total
             int substr_length = l - startIdx - (11 - i);
             MaxResult r = findMaxDigit(line.substr(startIdx, substr_length));
             // r.index is relative to the substr we constructed above

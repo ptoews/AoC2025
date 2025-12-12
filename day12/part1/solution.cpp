@@ -5,6 +5,7 @@
 
 using namespace std;
 
+// Hardcoded number of cells needed for each present
 const int presentArea[6] = {7, 7, 6, 7, 5, 7};
 
 struct Region {
@@ -52,16 +53,16 @@ int main() {
         int minArea = 0;
         int maxArea = 0;
         for (int presentIdx = 0; presentIdx < region.presentCounts.size(); presentIdx++) {
+            // Lower limit: Each grid cell can be filled
             minArea += region.presentCounts.at(presentIdx) * presentArea[presentIdx];
+            // Upper limit: No overlap is possible between shapes
             maxArea += region.presentCounts.at(presentIdx) * 9;
         }
         if (region.area() < minArea) {
             nNotFitting++;
-        } else if (region.area() >= maxArea)
-        {
+        } else if (region.area() >= maxArea) {
             nFitting++;
-        } else
-        {
+        } else {
             nUnsure++;
             printRegion(region);
             cout << "minArea: " << minArea << ", ";

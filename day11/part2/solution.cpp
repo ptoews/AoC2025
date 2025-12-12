@@ -27,6 +27,10 @@ map<string, Node> parseFile(string filepath) {
     map<string, Node> nodes;
     while(getline(InputFile, line)) {
         string temp;
+        // We use the string name of the node and not a reference here
+        // (and everywhere else), because references might become invalid 
+        // since the nodes are stored in a std::map that might reallocate 
+        // space for its elements
         string sourceNodeName;
         for (char c: line) {
             if (c == ':') {

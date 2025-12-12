@@ -41,6 +41,8 @@ int main() {
             foundBlank = true;
             continue;
         }
+        // Parse line depending on whether we have seen the blank line
+        // separating fresh ranges and available ids
         if (!foundBlank) {
             freshRanges.push_back(Range::fromString(line));
         } else {

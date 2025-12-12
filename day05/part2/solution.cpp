@@ -57,11 +57,14 @@ vector<Range> compactRanges(vector<Range> ranges) {
                 break;
             }
             if (compactedRange.contains(range.b)) {
+                // right part of range overlaps, extend compacted range
                 compactedRange.a = range.a;
                 rangeHandled = true;
                 break;
             }
             if (range.contains(compactedRange)) {
+                // compacted range is contained within new range;
+                // extend in both directions
                 compactedRange.a = range.a;
                 compactedRange.b = range.b;
                 rangeHandled = true;
@@ -102,6 +105,7 @@ int main() {
         int sizeBefore = compactedRanges.size();
         cout << "Size: " << sizeBefore << "\n";
         compactedRanges = compactRanges(compactedRanges);
+        // Terminate when the count of ranges doesn't change anymore
         if (compactedRanges.size() == sizeBefore) {
             break;
         }

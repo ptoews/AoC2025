@@ -27,6 +27,7 @@ int main() {
     }
 
     long int largestArea = 0;
+    // Try all corner combinations (could be optimized)
     for (pair<int, int> c1: corners) {
         for (pair<int, int> c2: corners) {
             long int area = (((long int)abs(c1.first - c2.first) + 1)) * (abs(c1.second - c2.second) + 1);
